@@ -3,10 +3,9 @@ services:
     build:
       context: .
       dockerfile: Moodle
-    image: njfplms:1.0
     container_name: njfplms
     ports:
-      - 8080:80
+      - 80:80
     volumes:
       - moodledata:/var/www/moodledata
 
