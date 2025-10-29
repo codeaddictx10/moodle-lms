@@ -7,7 +7,4 @@ services:
     ports:
       - 80:80
     volumes:
-      - moodledata:/var/www/moodledata
-
-volumes:
-  moodledata:
+      - ./data:/var/www/moodledata
