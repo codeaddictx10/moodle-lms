@@ -1,10 +1,16 @@
 services:
   moodle:
-    build:
-      context: .
-      dockerfile: Moodle
-    container_name: njfplms
+    build: .
+    container_name: moodle
+    restart: always
     ports:
-      - 80:80
+      - "80:80"
+    env_file:
+          - .env
     volumes:
-      - ./data:/var/www/moodledata
+      - moodle_html:/var/www/html
+      - moodle_data:/var/www/moodledata
+
+volumes:
+  moodle_html:
+  moodle_data:
