@@ -19,6 +19,8 @@ RUN git clone git://git.moodle.org/moodle.git /tmp/moodle && \
     cp -rf . /var/www/html && \
     rm -rf /tmp/moodle
 
+COPY custom-php.ini /usr/local/etc/php/conf.d/custom-php.ini
+
 # Set PHP and OPcache settings for Moodle
 RUN echo "max_input_vars=5000" >> /usr/local/etc/php/conf.d/moodle.ini && \
     echo "opcache.enable=1" >> /usr/local/etc/php/conf.d/moodle.ini && \
