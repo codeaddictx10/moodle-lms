@@ -6,10 +6,19 @@ services:
     ports:
       - "80:80"
     env_file:
-          - .env
+      - .env
     volumes:
       - moodle_html:/var/www/html
       - moodle_data:/var/www/moodledata
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8000:80"
+    environment:
+      PMA_ARBITRARY: 1
 
 volumes:
   moodle_html:
