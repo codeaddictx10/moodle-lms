@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Moodle
-    image: njfplms:1.0
-    container_name: njfplms
+    image: moodle
+    container_name: moodleapp
     ports:
       - 80:80
     volumes:
@@ -15,22 +15,14 @@ services:
   # MySQL DB Service
   moodledb:
     image: mysql:8.4.5
-    container_name: clouddb
+    container_name: moodledb
     environment:
-      MYSQL_ROOT_PASSWORD: Sukcez@1
-      MYSQL_DATABASE: moodle
-      MYSQL_USER: njfp_user
-      MYSQL_PASSWORD: njfp20_2025
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
-      - clouddbdata:/var/lib/mysql
-
-    # environment:
-    #   MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    #   MYSQL_DATABASE: ${MYSQL_DATABASE}
-    #   MYSQL_USER: ${MYSQL_USER}
-    #   MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-    # volumes:
-    #   - clouddbdata:/var/lib/mysql
+      - moodledbdata:/var/lib/mariadb
 
   # phpmyadmin to Manage MySQL DB
   phpmyadmin:
@@ -40,14 +32,14 @@ services:
     ports:
       - "8081:80"
     environment:
-      PMA_HOST: clouddb
-      PMA_PORT: 3306
-      PMA_USER: njfp_user
-      PMA_PASSWORD: njfp20_2025
+        PMA_HOST: moodledb
+        PMA_PORT: 3306
+        PMA_USER: ${MYSQL_USER}
+        PMA_PASSWORD: ${MYSQL_PASSWORD}
     depends_on:
       - moodledb
 
 volumes:
-  clouddbdata:
+  moodledbdata:
   moodledata:
   moodleconfig:
